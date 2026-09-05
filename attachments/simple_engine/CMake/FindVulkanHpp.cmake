@@ -76,8 +76,8 @@ function(extract_vulkan_version VULKAN_CORE_H_PATH OUTPUT_VERSION_TAG)
         return()
     endif ()
   # Extract the version information from vulkan_core.h
-  file(STRINGS ${VULKAN_CORE_H_PATH} VULKAN_VERSION_MAJOR_LINE REGEX "^#define VK_VERSION_MAJOR")
-  file(STRINGS ${VULKAN_CORE_H_PATH} VULKAN_VERSION_MINOR_LINE REGEX "^#define VK_VERSION_MINOR")
+  file(STRINGS ${VULKAN_CORE_H_PATH} VULKAN_VERSION_MAJOR_LINE REGEX "^#define VK_VERSION_MAJOR( |$)")
+  file(STRINGS ${VULKAN_CORE_H_PATH} VULKAN_VERSION_MINOR_LINE REGEX "^#define VK_VERSION_MINOR( |$)")
   file(STRINGS ${VULKAN_CORE_H_PATH} VULKAN_HEADER_VERSION_LINE REGEX "^#define VK_HEADER_VERSION")
 
   set(VERSION_TAG "v1.3.275") # Default fallback
@@ -115,7 +115,7 @@ endfunction()
 set(VULKAN_VERSION_TAG "v1.3.275") # Default version
 
 # Try to detect the Vulkan version
-set(VULKAN_CORE_H "")
+set(VULKAN_CORE_H "VULKAN_CORE_H-NOTFOUND")
 
 # If we're building for Android, try to detect the NDK's Vulkan version
 if(DEFINED ANDROID_NDK)

@@ -715,6 +715,7 @@ class HelloTriangleApplication
 			                                                         .descriptorCount = 1,
 			                                                         .descriptorType  = vk::DescriptorType::eUniformBuffer,
 			                                                         .pBufferInfo     = &bufferInfo},
+
 			                                                        {.dstSet          = descriptorSets[i],
 			                                                         .dstBinding      = 1,
 			                                                         .dstArrayElement = 0,
